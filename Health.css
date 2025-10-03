@@ -1,0 +1,410 @@
+* {
+        padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+
+}
+body {
+    font-family: 'poppins', sans-serif;
+}
+
+header {
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 50;
+    height: 100px;  
+    background-color:rgba(0,0,0, 0.2);
+}
+
+@media screen and (max-width: 768px) {
+  .navhide ul {
+      display: none; /* Hide menu items */
+  }
+}
+
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+    height: 100px;
+}
+
+header .logo {
+    font-size: 1.25rem;
+    font-weight: bold;
+    color: #fff;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    align-items: center;
+    gap: 20px;
+}
+
+
+
+nav ul li a {
+    color: #fff;
+    text-decoration: none;
+    transition: color 1s ease;
+    display: block;
+    padding: 30px 0px;
+}
+
+nav ul li a:hover {
+    color: #d1d5db; /* Light gray hover */
+}
+
+/* Dropdown parent */
+nav ul li.dropdown {
+    position: relative;
+}
+
+/* Hide menu by default */
+nav ul li .dropdown-menu {
+    display: block; /* keep it in flow for animation */
+    position: absolute;
+    top: 100px;
+    left: 0;
+    background: #fff;
+    list-style: none;
+    min-width: 250px;
+    border-radius: 6px;
+    box-shadow: 0 7px 30px -20px;
+    z-index: 999;
+    border: 2px solid orangered;
+
+    /* animation starting state */
+    opacity: 0;
+    transform: translateY(-15px); 
+    pointer-events: none; /* prevent click when hidden */
+    transition: all 1s ease;
+}
+
+/* Menu items inside dropdown */
+nav ul li .dropdown-menu li {
+    margin: 0;
+}
+
+nav ul li .dropdown-menu li a {
+    display: block;
+    padding:10px 30px;
+    color: #333;
+    text-decoration: none;
+    transition: background 0.3s ease;
+    font-size: 13px;
+    transform: translateY(0); /* move up into place */
+    border-bottom: 1px solid rgb(235, 235, 235);
+
+}
+
+nav ul li .dropdown-menu li a:hover {
+    color: #ffffff; /* accent hover */
+    background-color: #ff4d00;
+}
+
+/* Show dropdown on hover */
+
+
+nav ul li:hover .dropdown-menu {
+    opacity: 1;
+    pointer-events: auto;
+    box-shadow: 0px 7px 30px -20px;
+}
+
+
+
+/* HAMBURGER MENU */
+.hamburger {
+  display: none; /* Hide by default */
+  font-size: 30px;
+  cursor: pointer;
+  z-index: 999;
+}
+
+/* Sidebar Navigation for Mobile */
+.nav-menu {
+  position: fixed;
+  left: -250px; /* Initially hidden */
+  top: 0;
+  width: 250px;
+  height: 100%;
+  background: #000;
+  color: rgb(255, 255, 255);
+  transition: left 0.3s ease-in-out;
+  /* display: flex; */
+  flex-direction: column;
+  padding-top: 60px;
+  z-index: 999;
+}
+
+.nav-menu ul{
+  list-style-type: none;
+}
+
+.nav-menu a {
+  text-decoration: none;
+  color: white;
+  padding: 15px;
+  display: block;
+  font-size: 18px;
+}
+
+.nav-menu a:hover {
+  background: #333;
+}
+
+/* Show menu when active */
+.nav-menu.active {
+  left: 0;
+}
+
+/* Responsive Design */
+@media screen and (max-width: 768px) {
+  .secondnav ul {
+      display: none; /* Hide menu items */
+  }
+
+  .hamburger {
+      display: block; /* Show hamburger icon */
+  }
+}
+
+.close-btn{
+  cursor: pointer;
+}
+
+.hirenow{
+    background-color: #ff4400;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+    border: none;
+}
+
+
+.banner{
+    height: 400px;
+    background-image: url("pics/Staff.png");
+    background-repeat: no-repeat;
+    background-size: cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.bannercontent{
+    text-align: center;
+}
+
+.bannercontent h1{
+    color: white;
+    font-size: 50px;
+    text-align: center;
+}
+
+.bannercontent div{
+    display: flex;
+    justify-content: center;
+    text-align: center;
+    align-items: center;
+    list-style-type: none;
+    gap: 10px;
+}
+
+.bannercontent div p{
+    color: white;
+    font-size: 13px;
+}
+
+.bannercontent div p a{
+    color: rgb(255, 81, 0);
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.jobdetails{
+    margin-top: 100px;
+}
+
+.jobdetailscontent{
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.jobdetailscontent{
+    display: flex;
+    gap: 30px;
+}
+
+.jobdetailsleft{
+    width: 30%;
+    background-color: rgb(80, 129, 235);
+    height: 400px;
+    border-radius: 10px;
+    padding-top: 30px;
+    border-top: 4px solid rgb(218, 17, 17);
+
+}
+
+.jobdetailsleft ul{
+    list-style-type: none;
+}
+
+.jobdetailsleft ul li a{
+    text-decoration: none;
+    color: white;
+    display: block;
+    padding: 7px 30px;
+    font-size: 13px;
+    border-bottom: 1px solid rgb(3, 95, 186);
+}
+
+.jobdetailsleft ul li a:hover{
+background-color: #ff4400;
+color: white;
+}
+
+
+
+.jobdetailsright{
+    width: 70%;
+}
+
+
+.jobdetailsright img{
+    width: 100%;
+    border-radius: 20px;
+}
+
+.jobdetailsright h1{
+    font-size: 25px;
+    color: #ff4400;
+    margin-top: 30px;
+}
+
+.hirenow a{
+    color: white;
+    text-decoration: none;
+    margin-top: 10px;
+}
+
+.jobdetailsright p{
+    font-size: 13px;
+    color: #848484;
+    padding: 10px 0px;
+}
+
+
+
+
+.stage5{
+      background-image: linear-gradient(to left, rgba(16, 16, 16, 0.9), rgba(12, 12, 12, 0.9)),
+    url("pics/emprego-trabalho.jpg");
+  margin-top: 100px;
+  /* font-weight: lighter; */
+  
+}
+
+.stage5-content{
+  max-width: 1100px;
+  margin: 0px auto;
+  padding: 100px 0px 70px 0px;
+  color: white;
+}
+
+.stage5con{
+  display: grid;
+  grid-template-columns: auto auto auto auto;
+  grid-row-gap:50px;
+  grid-column-gap:50px;
+  margin: 0px auto;
+  max-width: 1100px;
+  justify-content:center;
+
+}
+
+@media screen and (max-width:992px){ 
+.stage5con{
+  display: grid;
+  grid-template-columns: auto auto auto;
+  padding: 30px;
+}
+}
+
+@media screen and (max-width:700px){ 
+  .stage5con{
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: 100px;
+    padding: 0px 30px;
+    gap: 30px;
+    justify-content: center;
+  }
+  }
+
+.stage5con h1{
+  font-size: 20px;
+  color: white;
+  font-weight: 200;
+}
+
+@media screen and (max-width:700px){ 
+  .stage5con h1{
+    font-size: 18px;
+  }
+  }
+
+.stage5con ul{
+  margin: 0px;
+  list-style-type: none;
+  padding: 0px;
+  width: 200px;
+}
+
+@media screen and (max-width:700px){ 
+  .stage5con ul{
+    width: 150px;
+  }
+  }
+
+.stage5con ul li a{
+  text-decoration: none;
+  color: white;
+  font-size: 13px;
+}
+
+.stage5con input{
+  outline: none;
+  padding: 5px 10px;
+  width: 100%;
+
+}
+
+.stage5con button{
+  background-color: #da0000;
+  color: white;
+  border: none;
+  padding: 5px 10px;
+}
+
+.social,.street{
+  width: 200px;
+  font-size: 13px;
+}
+
+.social img{
+  width: 30px;
+  padding-top: 10px;
+}
+
+.social ul{
+  display: flex;
+}
